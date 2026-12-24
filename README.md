@@ -6,6 +6,8 @@ Some pets on an adoption site wait far longer than others. Longest Wait estimate
 
 Everything runs in the browser as a static page. There is no server.
 
+Live demo: https://letweaker.github.io/longest-wait/
+
 ## What is real and what is not
 
 - The model is real: it was trained on the competition's Adoption Prediction data and is shipped as JSON in `site/data.js`.
