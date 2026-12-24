@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longest Wait: sponsor the pets most likely to be overlooked</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="banner" id="banner">Prototype with made-up pets. Payments are simulated and no money moves. The percentages say nothing about real animals yet.</p>
+
+<header>
+  <h1>Longest Wait</h1>
+  <p>Some pets are likely to be passed over. This page finds them and helps you pay for their care while they wait.</p>
+  <nav><a href="#board">Sponsor</a><a href="#score">For shelters</a><a href="#funds">Funding</a><a href="#how">How it works</a></nav>
+</header>
+
+<main>
+  <section id="board" aria-labelledby="board-h">
+    <h2 id="board-h">Who is waiting longest</h2>
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" data-filter="0" aria-pressed="true">All</button>
+      <button type="button" data-filter="1" aria-pressed="false">Dogs</button>
+      <button type="button" data-filter="2" aria-pressed="false">Cats</button>
+    </div>
+    <p id="total" class="total" aria-live="polite"></p>
+    <ul id="cards" class="cards"></ul>
+  </section>
+
+  <section id="score" aria-labelledby="score-h">
+    <h2 id="score-h">For shelters: check a listing</h2>
+    <p>Enter a pet as you would list it. Nothing leaves your browser.</p>
+    <div class="split">
+      <form id="form">
+        <label>Species <select name="Type"><option value="1">Dog</option><option value="2">Cat</option></select></label>
+        <label>Age in months <input name="Age" type="number" min="0" max="240" value="24"></label>
+        <label>Sex <select name="Gender"><option value="1">Male</option><option value="2">Female</option><option value="3">Mixed group</option></select></label>
+        <label>Adult size <select name="MaturitySize"><option value="1">Small</option><option value="2" selected>Medium</option><option value="3">Large</option><option value="4">Extra large</option></select></label>
+        <label>Fur <select name="FurLength"><option value="1">Short</option><option value="2">Medium</option><option value="3">Long</option></select></label>
+        <label>Animals in this listing <input name="Quantity" type="number" min="1" max="20" value="1"></label>
+        <label>Photos <input name="PhotoAmt" type="number" min="0" max="30" value="1"></label>
+        <label>Breed <select name="Breed"><option value="0">Mixed breed</option><option value="1">Domestic short hair</option><option value="2">Domestic medium hair</option><option value="3">Domestic long hair</option><option value="4">Tabby</option><option value="5">Another named breed</option></select></label>
+        <label class="check"><input type="checkbox" name="SecondBreed"> Second breed listed</label>
+        <label class="check"><input type="checkbox" name="Unwell"> Has a health issue</label>
+        <label class="wide">Description <textarea name="Description" rows="4" placeholder="Tell their story"></textarea></label>
+      </form>
+      <div class="result" aria-live="polite">
+        <p class="big" id="risk"></p>
+        <p>chance of still waiting after 100 days</p>
+        <h3>What pushes it up</h3><ul id="why"></ul>
+        <h3>Listing changes linked to shorter waits</h3><ul id="tips"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="funds" aria-labelledby="funds-h">
+    <h2 id="funds-h">What could it raise?</h2>
+    <p>These are assumptions you can change, not measurements. The starting share, 1.6%, is what the M+R Benchmarks 2026 study reported for nonprofit website visitors in 2025.</p>
+    <div class="split">
+      <form id="calc">
+        <label>Visitors a month <input name="visitors" type="range" min="200" max="50000" step="200" value="1000"><output></output></label>
+        <label>Share who sponsor <input name="share" type="range" min="0.2" max="10" step="0.2" value="1.6"><output></output></label>
+        <label>Average sponsorship <input name="amount" type="range" min="10" max="50" step="5" value="20"><output></output></label>
+      </form>
+      <div class="result" aria-live="polite">
+        <p class="big" id="raised"></p>
+        <p>reaches rescuers a month</p>
+        <p id="fees"></p>
+        <p>Fees are assumed at 3% + RM1.00 per payment. That is why the smallest sponsorship is RM10.</p>
+        <p>The model runs in the visitor's browser, so there is no per-visit model cost. The page is static files, which free hosting tiers can serve at this scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works, and its limits</h2>
+    <p>A small boosted-tree model estimates the chance a pet is still not adopted after 100 days, from 11 facts in the listing. The pets with the highest estimates are shown first. Reasons compare each pet with a typical listing, one fact at a time.</p>
+    <table id="metrics"></table>
+    <h3>Estimate against what happened</h3>
+    <p>Held-back listings, sorted by estimate and cut into five equal groups.</p>
+    <table id="fifths"></table>
+    <ul>
+      <li id="made-up">The current model is trained on <strong>made-up data</strong>, so these figures only show that the pipeline runs.</li>
+      <li>Vaccination, deworming and sterilisation are left out of the model on purpose. In past data they go with longer waits, and this tool must never be a reason to withhold care. Leaving them out cost less than 0.01 of ranking quality.</li>
+      <li>The sponsor board ignores photo count and description length, so a pet cannot be moved up the board by a thinner listing. The shelter check above uses both.</li>
+      <li>The model is not allowed to learn that more photos or a longer description lengthen a wait.</li>
+      <li>A listing fact linked to a shorter wait is not proof that changing it causes one.</li>
+      <li>The sponsorship limit here lives in your browser. A real service must check payments and limits on a server.</li>
+    </ul>
+  </section>
+</main>
+
+<dialog id="confirm">
+  <form method="dialog">
+    <h3 id="confirm-title"></h3>
+    <p><strong>Test mode.</strong> No money moves and no card details are asked for.</p>
+    <p id="confirm-error" class="error" role="alert"></p>
+    <menu><button value="cancel">Cancel</button><button value="ok" class="primary">Confirm test sponsorship</button></menu>
+  </form>
+</dialog>
+
+<script src="data.js"></script>
+<script src="score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

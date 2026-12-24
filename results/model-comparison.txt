@@ -1,0 +1,13 @@
+development rows 11775 still waiting 0.29
+1 linear, 15 listing facts (current)           auc 0.6812 (0.656-0.711)  logloss 0.5609  top fifth 0.488
+2 linear, + extra facts, no rescuer size       auc 0.7179 (0.695-0.743)  logloss 0.5405  top fifth 0.535
+3 linear, + extra facts                        auc 0.7320 (0.705-0.774)  logloss 0.5313  top fifth 0.542
+4 description words only                       auc 0.6362 (0.600-0.661)  logloss 0.5780  top fifth 0.430
+5 boosted trees, raw columns, no rescuer size  auc 0.7433 (0.724-0.770)  logloss 0.5250  top fifth 0.577
+6 boosted trees, raw columns                   auc 0.7495 (0.712-0.808)  logloss 0.5241  top fifth 0.580
+7 linear, + extra facts + description words    auc 0.7417 (0.718-0.787)  logloss 0.5245  top fifth 0.560
+8 boosted trees + description words            auc 0.7535 (0.716-0.812)  logloss 0.5200  top fifth 0.582
+3 again (for blend)                            auc 0.7320 (0.705-0.774)  logloss 0.5313  top fifth 0.542
+6 again (for blend)                            auc 0.7495 (0.712-0.808)  logloss 0.5241  top fifth 0.580
+9 average of 3 and 6                           auc 0.7539  logloss 0.5159
+largest linear weights: log_age +0.60, log_rescuer -0.42, state_41326 -0.33, is_cat -0.32, words -0.28, age_3_6 +0.28, sterilized +0.26, mixed +0.25, log_qty +0.24, state_41401 -0.22, age_37 -0.21, steril_unsure +0.20, breed_179 -0.18, breed_266 +0.18

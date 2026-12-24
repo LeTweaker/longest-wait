@@ -1,0 +1,25 @@
+all listing facts                            auc 0.7435  logloss 0.5244  top fifth 0.575
+all, categories as categories                auc 0.7416  logloss 0.5262  top fifth 0.568
+  without species                            auc 0.7386  logloss 0.5278  top fifth 0.575
+  without age                                auc 0.6984  logloss 0.5513  top fifth 0.543
+  without sex                                auc 0.7418  logloss 0.5258  top fifth 0.570
+  without size                               auc 0.7401  logloss 0.5266  top fifth 0.577
+  without fur                                auc 0.7393  logloss 0.5272  top fifth 0.577
+  without breed                              auc 0.7175  logloss 0.5419  top fifth 0.543
+  without vet care                           auc 0.7337  logloss 0.5315  top fifth 0.572
+  without health                             auc 0.7428  logloss 0.5245  top fifth 0.577
+  without quantity                           auc 0.7375  logloss 0.5286  top fifth 0.575
+  without fee                                auc 0.7441  logloss 0.5237  top fifth 0.572
+  without state                              auc 0.7432  logloss 0.5250  top fifth 0.577
+  without photos                             auc 0.7291  logloss 0.5343  top fifth 0.555
+  without video                              auc 0.7434  logloss 0.5244  top fifth 0.576
+  without description                        auc 0.7392  logloss 0.5277  top fifth 0.569
+  without name                               auc 0.7437  logloss 0.5245  top fifth 0.578
+  without colour                             auc 0.7421  logloss 0.5254  top fifth 0.573
+photos/video/description can only help       auc 0.7412  logloss 0.5258  top fifth 0.578
+slim (no colour, no word count) + monotone   auc 0.7396  logloss 0.5279  top fifth 0.577
+slim mono, 150 trees lr 0.10 leaves 15       auc 0.7389  logloss 0.5290  top fifth 0.572
+slim mono, 120 trees lr 0.08 leaves 8        auc 0.7442  logloss 0.5225  top fifth 0.578
+slim mono, 200 trees lr 0.05 leaves 8        auc 0.7453  logloss 0.5218  top fifth 0.577
+slim mono, 400 trees lr 0.03 leaves 15       auc 0.7418  logloss 0.5254  top fifth 0.577
+slim mono, 80 trees lr 0.10 leaves 8         auc 0.7420  logloss 0.5238  top fifth 0.576
